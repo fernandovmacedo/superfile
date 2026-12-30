@@ -181,6 +181,11 @@ func getData() []hotkeydata { //nolint: funlen // This should be self contained
 			hotkeyWorkType: globalType,
 		},
 		{
+			hotkey:         common.Hotkeys.ToggleFileSize,
+			description:    "Toggle file size column",
+			hotkeyWorkType: globalType,
+		},
+		{
 			hotkey:         common.Hotkeys.SearchBar,
 			description:    "Toggle active search bar",
 			hotkeyWorkType: globalType,

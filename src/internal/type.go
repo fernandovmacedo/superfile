@@ -77,8 +77,10 @@ type model struct {
 	// no use directly for increment, use nextIoReqCnt
 	ioReqCnt int32
 
-	modelQuitState       modelQuitStateType
-	firstTextInput       bool
+	modelQuitState modelQuitStateType
+	firstTextInput bool
+	// Number of extra file panel columns before they were toggled off
+	hiddenColumns        int
 	toggleFooter         bool
 	firstLoadingComplete bool
 	firstUse             bool

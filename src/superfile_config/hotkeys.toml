@@ -70,6 +70,7 @@ open_zoxide = ['z', '']
 toggle_dot_file = ['.', '']
 toggle_footer = ['F', '']
 suspend = ['ctrl+z', '']
+toggle_file_size = ['i', '']
 
 ###############################################################################
 #                                Typing hotkeys                               #

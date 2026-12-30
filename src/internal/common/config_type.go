@@ -171,7 +171,8 @@ type HotkeysType struct {
 
 	ToggleFooter []string `toml:"toggle_footer"`
 
-	Suspend []string `toml:"suspend"`
+	Suspend        []string `toml:"suspend"`
+	ToggleFileSize []string `toml:"toggle_file_size"`
 
 	ConfirmTyping []string `toml:"confirm_typing" comment:"=================================================================================================\nTyping hotkeys (can conflict with all hotkeys)"`
 	CancelTyping  []string `toml:"cancel_typing"`

@@ -157,6 +157,21 @@ func (m *model) toggleFooterController() tea.Cmd {
 	return m.updateComponentDimensions()
 }
 
+// Toggle the extra columns of the file panels, starting with the file size.
+// The configured number of columns is restored when they are turned on again.
+func (m *model) toggleFileSizeController() {
+	if common.Config.FilePanelExtraColumns > 0 {
+		m.hiddenColumns = common.Config.FilePanelExtraColumns
+		common.Config.FilePanelExtraColumns = 0
+	} else {
+		common.Config.FilePanelExtraColumns = max(m.hiddenColumns, 1)
+	}
+	for i := range m.fileModel.FilePanels {
+		panel := &m.fileModel.FilePanels[i]
+		panel.UpdateDimensions(panel.GetWidth(), panel.GetHeight())
+	}
+}
+
 // Focus on search bar
 func (m *model) searchBarFocus() {
 	panel := m.getFocusedFilePanel()
