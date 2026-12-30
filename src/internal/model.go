@@ -291,6 +291,10 @@ func (m *model) handleKeyInput(msg tea.KeyPressMsg) tea.Cmd {
 		m.firstUse = false
 		return nil
 	}
+	// Handled before anything else, so that it works with any modal or text input open
+	if slices.Contains(common.Hotkeys.Suspend, msg.String()) {
+		return tea.Suspend
+	}
 	var cmd tea.Cmd
 	cdOnQuit := common.Config.CdOnQuit
 	switch {
