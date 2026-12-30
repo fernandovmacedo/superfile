@@ -17,6 +17,7 @@ import (
 func (m *Model) getDirectoryElements(displayDotFile bool) []Element {
 	m.hiddenCount = 0
 	dirEntries, err := os.ReadDir(m.Location)
+	m.readErr = err
 	if err != nil {
 		slog.Error("Error while returning folder elements", "error", err)
 		return nil
@@ -47,6 +48,7 @@ func (m *Model) getDirectoryElementsBySearch(displayDotFile bool) []Element {
 	m.hiddenCount = 0
 	searchString := m.SearchBar.Value()
 	items, err := os.ReadDir(m.Location)
+	m.readErr = err
 	if err != nil {
 		slog.Error("Error while return folder element function", "error", err)
 		return nil

@@ -43,6 +43,16 @@ func TestHiddenCountLine(t *testing.T) {
 	_, out = render(2, 3, false, "f0")
 	assert.NotContains(t, out, "hidden file")
 
+	_, out = render(0, 0, false, "")
+	assert.Contains(t, out, "Empty folder")
+	_, out = render(2, 0, false, "zzz")
+	assert.Contains(t, out, "No matches")
+
+	gone, _ := render(0, 0, false, "")
+	require.NoError(t, os.Remove(gone.Location))
+	gone.UpdateElementsIfNeeded(true, false)
+	assert.Contains(t, ansi.Strip(gone.Render(true)), "No such file or directory")
+
 	// The line stays visible in a long list, also when the cursor is at the end
 	m, _ := render(40, 3, false, "")
 	m.scrollToCursor(39)
