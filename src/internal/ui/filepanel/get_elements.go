@@ -15,7 +15,9 @@ import (
 // our unit_test TestReturnDirElement
 // getDirectoryElements returns the directory elements for the panel's current location
 func (m *Model) getDirectoryElements(displayDotFile bool) []Element {
+	m.hiddenCount = 0
 	dirEntries, err := os.ReadDir(m.Location)
+	m.readErr = err
 	if err != nil {
 		slog.Error("Error while returning folder elements", "error", err)
 		return nil
@@ -23,8 +25,14 @@ func (m *Model) getDirectoryElements(displayDotFile bool) []Element {
 
 	dirEntries = slices.DeleteFunc(dirEntries, func(e os.DirEntry) bool {
 		// Entries not needed to be considered
-		_, err := e.Info()
-		return err != nil || (strings.HasPrefix(e.Name(), ".") && !displayDotFile)
+		if _, err := e.Info(); err != nil {
+			return true
+		}
+		hidden := strings.HasPrefix(e.Name(), ".") && !displayDotFile
+		if hidden {
+			m.hiddenCount++
+		}
+		return hidden
 	})
 
 	// No files/directories to process
@@ -36,8 +44,11 @@ func (m *Model) getDirectoryElements(displayDotFile bool) []Element {
 
 // getDirectoryElementsBySearch returns filtered directory elements based on search string
 func (m *Model) getDirectoryElementsBySearch(displayDotFile bool) []Element {
+	// The hidden files line is not shown for search results
+	m.hiddenCount = 0
 	searchString := m.SearchBar.Value()
 	items, err := os.ReadDir(m.Location)
+	m.readErr = err
 	if err != nil {
 		slog.Error("Error while return folder element function", "error", err)
 		return nil
@@ -89,7 +100,12 @@ func (m *Model) UpdateElementsIfNeeded(force bool, displayDotFile bool) {
 	nowTime := time.Now()
 	if force || !m.shouldSkipPanelUpdate(nowTime) {
 		// Load elements for this panel (with/without search filter)
+		hadHidden := m.hiddenCount > 0
 		m.element = m.getElements(displayDotFile)
+		// The hidden files line changes the visible height, keep the cursor in view
+		if hadHidden != (m.hiddenCount > 0) {
+			m.scrollToCursor(m.cursor)
+		}
 		// Update file panel list
 		m.LastTimeGetElement = nowTime
 

@@ -53,6 +53,9 @@ var (
 
 	FilePanelTopDirectoryIcon string
 	FilePanelNoneText         string
+	FilePanelEmptyText        string
+	FilePanelNoMatchText      string
+	FilePanelNoPermissionText string
 
 	FilePreviewNoFileInfoText               string
 	FilePreviewNoContentText                string
@@ -144,6 +147,9 @@ func LoadPrerenderedVariables() {
 
 	FilePanelTopDirectoryIcon = FilePanelTopDirectoryIconStyle.Render(" " + icon.Directory + icon.Space)
 	FilePanelNoneText = FilePanelStyle.Render(" " + icon.Error + icon.Space + "No such file or directory")
+	FilePanelEmptyText = FilePanelStyle.Render(" " + icon.Error + icon.Space + "Empty folder")
+	FilePanelNoMatchText = FilePanelStyle.Render(" " + icon.Error + icon.Space + "No matches")
+	FilePanelNoPermissionText = FilePanelStyle.Render(" " + icon.Error + icon.Space + "Permission denied")
 
 	FilePreviewNoContentText = wrapFilePreviewErrorMsg(
 		"No content to preview")

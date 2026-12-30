@@ -1,7 +1,9 @@
 package filepanel
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"path/filepath"
 	"strings"
 
@@ -79,7 +81,11 @@ func (m *Model) renderColumnHeaders(r *rendering.Renderer) {
 
 func (m *Model) renderFileEntries(r *rendering.Renderer) {
 	if m.Empty() {
-		r.AddLines(common.FilePanelNoneText)
+		if m.hiddenCount > 0 {
+			m.renderHiddenCount(r)
+		} else {
+			r.AddLines(m.emptyText())
+		}
 		return
 	}
 	end := min(m.renderIndex+m.PanelElementHeight(), m.ElemCount())
@@ -96,6 +102,32 @@ func (m *Model) renderFileEntries(r *rendering.Renderer) {
 		}
 		r.AddLines(builder.String())
 	}
+	if m.hiddenCount > 0 {
+		m.renderHiddenCount(r)
+	}
+}
+
+// emptyText explains why there are no entries to show
+func (m *Model) emptyText() string {
+	switch {
+	case errors.Is(m.readErr, fs.ErrPermission):
+		return common.FilePanelNoPermissionText
+	case m.readErr != nil:
+		return common.FilePanelNoneText
+	case m.SearchBar.Value() != "":
+		return common.FilePanelNoMatchText
+	default:
+		return common.FilePanelEmptyText
+	}
+}
+
+func (m *Model) renderHiddenCount(r *rendering.Renderer) {
+	noun := "files"
+	if m.hiddenCount == 1 {
+		noun = "file"
+	}
+	text := fmt.Sprintf("  +%d hidden %s (press %s to show)", m.hiddenCount, noun, common.Hotkeys.ToggleDotFile[0])
+	r.AddLines(common.FilePanelStyle.Faint(true).Render(text))
 }
 
 func (m *Model) getSortInfo() (string, string) {
