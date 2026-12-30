@@ -45,6 +45,11 @@ func getData() []hotkeydata { //nolint: funlen // This should be self contained
 			hotkeyWorkType: globalType,
 		},
 		{
+			hotkey:         common.Hotkeys.Suspend,
+			description:    "Suspend superfile (resume with fg)",
+			hotkeyWorkType: globalType,
+		},
+		{
 			hotkey:         common.Hotkeys.OpenHelpMenu,
 			description:    "Open help menu (hotkey list)",
 			hotkeyWorkType: globalType,
