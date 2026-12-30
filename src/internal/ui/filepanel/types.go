@@ -35,6 +35,7 @@ type Model struct {
 	selected           map[string]int
 	selectOrderCounter int
 	element            []Element
+	hiddenCount        int // entries left out of element because they are hidden
 	DirectoryRecords   map[string]directoryRecord
 	Rename             textinput.Model
 	Renaming           bool

@@ -53,5 +53,10 @@ func (m *Model) PanelElementHeight() int {
 	if m.NeedRenderHeaders() {
 		headerHeight = ColumnHeaderHeight
 	}
-	return m.GetMainPanelHeight() - contentPadding - headerHeight
+	height := m.GetMainPanelHeight() - contentPadding - headerHeight
+	// Keep a row for the hidden files line, unless it would leave no row for entries
+	if m.hiddenCount > 0 && height > 1 {
+		height--
+	}
+	return height
 }
